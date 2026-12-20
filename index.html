@@ -421,12 +421,12 @@ input::placeholder { color: var(--faint); }
       <div class="pro-head">
         <div>
           <div class="pro-title">Pro 잠금 해제 — 워터마크 제거</div>
-          <div class="pro-desc">1회 결제 <b id="proPriceLabel">9,900원</b> · 평생 이용 · 결제 후 받은 라이선스 코드를 입력하세요.</div>
+          <div class="pro-desc">1회 결제(<b id="proPriceLabel">9,900원</b>)로 하단 워터마크 평생 제거 · 결제 즉시 발급된 라이선스 코드 입력</div>
         </div>
         <a id="proCheckoutLink" class="btn small primary" href="#proBox" target="_blank" rel="noopener">결제하고 코드 받기</a>
       </div>
       <div class="pro-row">
-        <input id="proCodeInput" placeholder="라이선스 코드 입력 (체험 코드: PRO2026)" autocomplete="off" autocapitalize="characters" aria-label="라이선스 코드">
+        <input id="proCodeInput" placeholder="라이선스 코드 입력" autocomplete="off" autocapitalize="characters" aria-label="라이선스 코드">
         <button type="button" id="proApplyBtn" class="btn">코드 적용</button>
       </div>
       <div id="proMsg" class="msg" role="status"></div>
@@ -477,14 +477,17 @@ input::placeholder { color: var(--faint); }
 <script>
 /* ============================================================
    설정 (수익화 / 배포) — 여기만 바꾸면 됩니다.
-   - PRO_CHECKOUT_URL: Pro 결제 페이지 주소 (예: 결제 서비스의 체크아웃 링크)
-   - TRIAL_CODES: 체험 라이선스 코드. 실판매 전 실제 발급 코드 목록으로 교체하세요.
+   - PRO_CHECKOUT_URL: Gumroad Pro 결제 페이지 주소
+   - GUMROAD_PRODUCT_ID: Gumroad 상품 ID (라이선스 키 검증용)
+   - TRIAL_CODES: 내부 테스트용 코드 (실판매 중에는 비워 둠)
    - SHOW_TRIAL_HINT: 체험 코드 안내 문구를 화면에 보여줄지 여부
    ============================================================ */
-const PRO_CHECKOUT_URL = ''; // 예: 'https://your-checkout.example/quick-invoice-pro'
+const PRO_CHECKOUT_URL = 'https://geragera.gumroad.com/l/quick-invoice-pro';
+const GUMROAD_PRODUCT_ID = 'QRttMkY1i0JpjG9gjTd6Qg==';
+const GUMROAD_VERIFY_URL = 'https://api.gumroad.com/v2/licenses/verify';
 const PRO_PRICE_LABEL = '9,900원';
-const TRIAL_CODES = ['PRO2026'];
-const SHOW_TRIAL_HINT = true;
+const TRIAL_CODES = [];
+const SHOW_TRIAL_HINT = false;
 
 const LS_DOC = 'qi:v1:doc';
 const LS_ITEMS = 'qi:v1:items';
@@ -816,36 +819,83 @@ el('saveHtmlBtn').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 });
 
-/* ---------------- Pro 코드 ---------------- */
+/* ---------------- Pro 코드 (Gumroad 라이선스 검증) ---------------- */
 function setProMessage(text, kind) {
   const msg = el('proMsg');
   msg.textContent = text;
   msg.className = kind ? `msg ${kind}` : 'msg';
 }
 
-function applyProCode() {
+function grantPro(message) {
+  isPro = true;
+  try { localStorage.setItem(LS_PRO, '1'); } catch (e) {}
+  setProMessage(message || 'Pro 모드가 활성화되었습니다. 하단 워터마크가 제거됩니다.', 'ok');
+  renderPreview();
+}
+
+function resetProMode(input) {
+  isPro = false;
+  try { localStorage.removeItem(LS_PRO); } catch (e) {}
+  if (input) input.value = '';
+  setProMessage('무료 모드로 되돌렸습니다.', '');
+  renderPreview();
+}
+
+let isVerifying = false;
+
+async function applyProCode() {
+  if (isVerifying) return;
   const input = el('proCodeInput');
+  const btn = el('proApplyBtn');
   const raw = input.value.trim();
-  const code = raw.toUpperCase();
   if (!raw) {
     setProMessage('라이선스 코드를 입력하세요.', 'err');
     return;
   }
-  if (TRIAL_CODES.indexOf(code) !== -1) {
-    isPro = true;
-    try { localStorage.setItem(LS_PRO, '1'); } catch (e) {}
-    input.value = '';
-    setProMessage('Pro 모드가 활성화되었습니다. 하단 워터마크가 제거됩니다.', 'ok');
-  } else if (code === 'RESET') {
-    isPro = false;
-    try { localStorage.setItem(LS_PRO, '0'); } catch (e) {}
-    input.value = '';
-    setProMessage('무료 모드로 되돌렸습니다.', '');
-  } else {
-    setProMessage('유효하지 않은 코드입니다.' + (SHOW_TRIAL_HINT ? ' 체험 코드: PRO2026' : ''), 'err');
+  // RESET: 이 브라우저의 Pro 활성화 상태만 초기화 (작성 중인 문서 값은 유지)
+  if (raw.toUpperCase() === 'RESET') {
+    resetProMode(input);
     return;
   }
-  renderPreview();
+  // 내부 테스트용 코드가 설정된 경우에만 허용 (실판매 중 TRIAL_CODES는 비어 있음)
+  const code = raw.toUpperCase();
+  if (TRIAL_CODES.indexOf(code) !== -1) {
+    input.value = '';
+    grantPro();
+    return;
+  }
+  // 실제 Gumroad 라이선스 키 검증 (사용 횟수는 증가시키지 않음)
+  isVerifying = true;
+  btn.disabled = true;
+  setProMessage('라이선스 코드를 확인하는 중…', '');
+  try {
+    const res = await fetch(GUMROAD_VERIFY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        product_id: GUMROAD_PRODUCT_ID,
+        license_key: raw,
+        increment_uses_count: 'false'
+      })
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!data || data.success !== true || !data.purchase) {
+      setProMessage('유효하지 않은 라이선스 코드입니다. 결제 후 받은 코드를 확인해 주세요.' + (SHOW_TRIAL_HINT && TRIAL_CODES.length ? ` 체험 코드: ${TRIAL_CODES[0]}` : ''), 'err');
+      return;
+    }
+    if (data.purchase.refunded === true || data.purchase.chargebacked === true) {
+      setProMessage('환불 또는 결제 취소된 라이선스입니다. Pro를 활성화할 수 없습니다.', 'err');
+      return;
+    }
+    input.value = '';
+    grantPro();
+  } catch (e) {
+    setProMessage('라이선스 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', 'err');
+  } finally {
+    isVerifying = false;
+    btn.disabled = false;
+  }
 }
 
 el('proApplyBtn').addEventListener('click', applyProCode);
@@ -865,7 +915,7 @@ function syncProCheckout() {
     link.href = '#proBox';
     link.addEventListener('click', e => {
       e.preventDefault();
-      setProMessage(`결제 링크가 아직 연결되지 않았습니다. (PRO_CHECKOUT_URL 상수에 결제 페이지 주소를 넣으세요.)` + (SHOW_TRIAL_HINT ? ' 체험 코드 PRO2026을 입력해 보세요.' : ''), '');
+      setProMessage(`결제 링크가 아직 연결되지 않았습니다. (PRO_CHECKOUT_URL 상수에 결제 페이지 주소를 넣으세요.)` + (SHOW_TRIAL_HINT && TRIAL_CODES.length ? ` 체험 코드 ${TRIAL_CODES[0]}을 입력해 보세요.` : ''), '');
       el('proCodeInput').focus();
     });
   }
