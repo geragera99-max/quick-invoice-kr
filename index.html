@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>60초 견적서 · 거래명세표 PDF 무료 생성기 | 무료 견적서 양식</title>
+<meta name="description" content="무료 견적서, 거래명세표를 60초 만에 작성하고 PDF로 바로 저장하세요. 회원가입·설치 없이 브라우저에서 부가세 포함 금액과 한글 금액까지 자동 계산되는 A4 양식 생성기입니다.">
+<meta name="keywords" content="무료 견적서, 거래명세표 PDF, 60초 견적서, 견적서 양식, 거래명세표 양식, 견적서 PDF, 무료 거래명세표, 프리랜서 견적서, 견적서 자동 계산">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://geragera99-max.github.io/quick-invoice-kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="60초 견적서">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="60초 견적서 · 거래명세표 PDF 무료 생성기">
+<meta property="og:description" content="무료 견적서, 거래명세표를 60초 만에. 입력 즉시 A4 PDF로 저장, 회원가입 없음, 서버비 0원.">
+<meta property="og:url" content="https://geragera99-max.github.io/quick-invoice-kr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="60초 견적서 · 거래명세표 PDF 무료 생성기">
+<meta name="twitter:description" content="무료 견적서, 거래명세표를 60초 만에 A4 PDF로 저장하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "60초 견적서 · 거래명세표",
+  "url": "https://geragera99-max.github.io/quick-invoice-kr/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "무료 견적서·거래명세표 PDF 생성기. 입력 즉시 A4 견적서와 거래명세표를 PDF로 저장."
+}
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+/* ============================================================
+   App UI (화면용). 인쇄 시에는 모두 숨겨집니다.
+   ============================================================ */
+:root {
+  --ground: #F4F5F7;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --text: #111214;
+  --quiet: #5F646C;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #16A34A;
+  --red: #DC2626;
+  --line: #E5E7EB;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0E0F12;
+    --card: #191B20;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F3F4F6;
+    --quiet: #B4B9C2;
+    --faint: #7C828D;
+    --key: #F3F4F6;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --red: #F87171;
+    --line: rgb(255 255 255 / .12);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.site-header { border-bottom: 1px solid var(--line); background: var(--card); }
+.site-header-inner {
+  max-width: 1020px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px; flex: none;
+  display: grid; place-items: center;
+  background: var(--key); color: var(--on-key); font-weight: 800; font-size: 18px;
+}
+.brand-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--quiet); }
+.wrap {
+  max-width: 1020px; margin: 0 auto; padding: 20px 20px 8px;
+  display: grid; gap: 16px;
+}
+@media (min-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding-top: 24px; }
+}
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 20px; min-width: 0;
+}
+.info-card { grid-column: 1 / -1; }
+.ad-slot { grid-column: 1 / -1; text-align: center; }
+.ad-slot:empty { display: none; }
+.section-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.badge {
+  font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet); white-space: nowrap;
+}
+.badge.pro { color: var(--green); }
+.seg {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: var(--fill); padding: 4px; border-radius: 12px; margin-bottom: 4px;
+}
+.seg button {
+  appearance: none; border: 0; background: transparent; color: var(--quiet);
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  min-height: 44px; border-radius: 10px; cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.seg button.active { background: var(--key); color: var(--on-key); }
+.seg button:active, .btn:active, .chip:active { transform: scale(.97); }
+.section-label { font-size: 13px; font-weight: 700; color: var(--quiet); margin: 16px 0 8px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 420px) { .grid2 { grid-template-columns: 1fr; } }
+input {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; min-height: 44px;
+  border: 1px solid transparent; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-family: inherit; font-size: 14px; padding: 0 12px; outline: none;
+}
+input:focus { border-color: var(--key); box-shadow: 0 0 0 2px var(--key); }
+input::placeholder { color: var(--faint); }
+.mt8 { margin-top: 8px; }
+.field-hint { align-self: center; font-size: 12.5px; color: var(--faint); padding: 0 4px; }
+.item-row {
+  display: grid; grid-template-columns: 1.6fr .65fr 1fr auto;
+  gap: 6px; margin-bottom: 8px; align-items: center;
+}
+@media (max-width: 420px) {
+  .item-row { grid-template-columns: 1.3fr .55fr 1fr auto; gap: 4px; }
+  .item-row input { padding: 0 8px; font-size: 13px; }
+  .item-row .btn.danger { padding: 0 8px; font-size: 12.5px; }
+}
+.btn {
+  appearance: none; border: 0; border-radius: 12px; min-height: 44px; padding: 0 14px;
+  font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  background: var(--fill); color: var(--text);
+  transition: transform 120ms ease-out;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; white-space: nowrap;
+}
+.btn.primary { background: var(--key); color: var(--on-key); }
+.btn.small { min-height: 36px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+.btn.danger { color: var(--red); padding: 0 10px; font-size: 13px; }
+.btn.full { width: 100%; }
+.btn:disabled { opacity: .38; cursor: not-allowed; }
+.btn:disabled:active { transform: none; }
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px; margin-top: 8px; font-size: 14px;
+}
+.chip {
+  appearance: none; border: 0; border-radius: 999px; min-height: 36px; padding: 0 14px;
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  background: var(--fill); color: var(--quiet); cursor: pointer;
+}
+.chip.on { background: var(--key); color: var(--on-key); }
+.doc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+@media (max-width: 420px) { .doc-actions { grid-template-columns: 1fr; } }
+.pro-box { margin-top: 14px; background: var(--fill); border-radius: 14px; padding: 16px; font-size: 13px; }
+.pro-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pro-title { font-weight: 700; font-size: 14px; }
+.pro-desc { color: var(--quiet); margin-top: 3px; font-size: 12.5px; }
+.pro-row { display: flex; gap: 8px; margin-top: 12px; }
+.pro-row input { flex: 1; min-width: 0; }
+.msg { font-size: 12px; color: var(--quiet); margin-top: 8px; }
+.msg:empty { display: none; }
+.msg.ok { color: var(--green); font-weight: 600; }
+.msg.err { color: var(--red); font-weight: 600; }
+.steps { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+.steps b { color: var(--text); }
+.faq { margin-top: 14px; display: grid; gap: 8px; }
+.faq details { background: var(--fill); border-radius: 12px; padding: 0 14px; }
+.faq summary {
+  cursor: pointer; min-height: 44px; display: flex; align-items: center;
+  font-size: 14px; font-weight: 600; list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; margin-left: auto; padding-left: 10px; color: var(--quiet); font-size: 18px; }
+.faq details[open] summary::after { content: '–'; }
+.faq p { margin: 0 0 14px; font-size: 13.5px; color: var(--quiet); line-height: 1.65; }
+.site-footer {
+  max-width: 1020px; margin: 0 auto; padding: 0 20px 36px;
+  font-size: 12.5px; color: var(--faint); line-height: 1.7;
+}
+.site-footer a { color: inherit; }
+</style>
+
+<style id="paperCss">
+/* ============================================================
+   Paper / document styles — 화면 미리보기와 'HTML 파일 저장' 결과가
+   같은 스타일을 쓰도록 이 한 블록만 내보냅니다.
+   ============================================================ */
+#paper {
+  background: #FFFFFF;
+  color: #111214;
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 22px 20px;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .10);
+  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 900px) { #paper { padding: 30px 28px; } }
+#paper * { box-sizing: border-box; }
+#paper .doc-title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.9em;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  color: #111214;
+}
+#paper .doc-date { text-align: center; margin-top: 6px; color: #6B7078; font-size: .92em; }
+#paper .doc-parties {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-top: 18px; padding: 12px 2px;
+  border-top: 2px solid #111214; border-bottom: 1px solid #E5E7EB;
+}
+#paper .party { min-width: 0; }
+#paper .party.right { text-align: right; }
+#paper .party-label { font-size: .82em; font-weight: 700; color: #6B7078; letter-spacing: .02em; }
+#paper .party-name { font-size: 1.12em; font-weight: 700; margin-top: 2px; }
+#paper .party-name .honor { font-weight: 400; font-size: .88em; color: #6B7078; }
+#paper .party-line { font-size: .88em; color: #4B5057; margin-top: 2px; }
+#paper .doc-total {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin-top: 16px; background: #F3F4F6; border-radius: 10px; padding: 12px 14px;
+}
+#paper .doc-total-label { font-size: .95em; color: #4B5057; font-weight: 600; }
+#paper .doc-total-label .muted { color: #6B7078; font-weight: 400; }
+#paper .doc-total-amount { font-size: 1.7em; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+#paper .doc-words { margin-top: 8px; font-size: .92em; color: #4B5057; }
+#paper .doc-table { width: 100%; border-collapse: collapse; margin-top: 16px; table-layout: fixed; }
+#paper .doc-table th {
+  text-align: left; font-size: .84em; color: #6B7078; font-weight: 600;
+  padding: 8px 6px; border-bottom: 1.5px solid #111214;
+}
+#paper .doc-table td {
+  padding: 9px 6px; border-bottom: 1px solid #E5E7EB;
+  vertical-align: top; word-break: keep-all; overflow-wrap: anywhere;
+}
+#paper .doc-table th:first-child, #paper .doc-table td:first-child { width: 46%; padding-left: 2px; }
+#paper .doc-table th:last-child, #paper .doc-table td:last-child { padding-right: 2px; }
+#paper .num { text-align: right; white-space: nowrap; }
+#paper .doc-table tfoot td {
+  border-bottom: 0; padding-top: 7px; padding-bottom: 7px;
+  color: #4B5057; font-size: .95em;
+}
+#paper .doc-table tfoot .grand td {
+  border-top: 1.5px solid #111214; color: #111214;
+  font-size: 1.05em; font-weight: 700; padding-top: 10px;
+}
+#paper .doc-note {
+  margin-top: 16px; padding: 10px 12px; background: #F9FAFB;
+  border: 1px solid #E5E7EB; border-radius: 8px;
+  font-size: .9em; color: #4B5057; white-space: pre-wrap;
+}
+#paper .doc-note b { color: #111214; }
+#paper .doc-watermark {
+  margin-top: 22px; padding-top: 10px; border-top: 1px dashed #D1D5DB;
+  text-align: center; font-size: .8em; color: #9AA0A8;
+}
+#paper .doc-watermark .wm-strong { color: #6B7078; font-weight: 600; }
+@media (max-width: 480px) {
+  #paper .doc-parties { grid-template-columns: 1fr; gap: 10px; }
+  #paper .party.right { text-align: left; }
+}
+</style>
+
+<style>
+/* ============================================================
+   Print (A4) — 인쇄/PDF 저장 시에는 용지(#paper)만 남깁니다.
+   ============================================================ */
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #FFFFFF !important; }
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .site-header,
+  .site-footer,
+  .editor-card,
+  .info-card,
+  .toolbar,
+  .doc-actions,
+  .pro-box,
+  .ad-slot,
+  .no-print { display: none !important; }
+  .wrap {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  .preview-card {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  #paper {
+    width: 210mm !important;
+    max-width: none !important;
+    min-height: 297mm;
+    margin: 0 !important;
+    padding: 16mm 15mm !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 11pt;
+  }
+  #paper .doc-table tr { break-inside: avoid; page-break-inside: avoid; }
+  #paper .doc-note, #paper .doc-watermark { break-inside: avoid; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="site-header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <div>
+        <h1 class="brand-title">60초 견적서 · 거래명세표</h1>
+        <p class="brand-sub">무료 견적서·거래명세표를 60초 만에 A4 PDF로</p>
+      </div>
+    </div>
+    <a class="btn small" href="#proBox">Pro 잠금 해제</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="ad-slot no-print" id="adTop"><!-- AD_SLOT_TOP --></div>
+
+  <!-- ===================== 입력 (편집) ===================== -->
+  <section class="card editor-card no-print" aria-label="문서 입력">
+    <div class="seg" role="tablist" aria-label="문서 종류">
+      <button type="button" id="tabQuote" role="tab" aria-selected="true" class="active">견적서</button>
+      <button type="button" id="tabStatement" role="tab" aria-selected="false">거래명세표</button>
+    </div>
+
+    <div class="section-label">공급자 (내 정보)</div>
+    <div class="grid2">
+      <input id="myBiz" placeholder="상호명 / 이름" autocomplete="organization" aria-label="상호명 또는 이름">
+      <input id="myTel" placeholder="연락처" autocomplete="tel" aria-label="연락처">
+    </div>
+    <div class="mt8">
+      <input id="myBizNo" placeholder="사업자등록번호 (선택)" inputmode="numeric" aria-label="사업자등록번호">
+    </div>
+
+    <div class="section-label">공급받는자 (거래처)</div>
+    <div class="grid2">
+      <input id="clientName" placeholder="거래처명" autocomplete="organization" aria-label="거래처명">
+      <input id="docDate" type="date" aria-label="문서 일자">
+    </div>
+    <div class="grid2 mt8">
+      <input id="dueDate" type="date" aria-label="견적 유효일 (선택)">
+      <span class="field-hint">견적 유효일 (선택, 견적서에만 표시)</span>
+    </div>
+
+    <div class="section-label">품목 내역</div>
+    <div id="itemsList"></div>
+    <button type="button" id="addItemBtn" class="btn full" style="margin-top:4px;">+ 품목 추가</button>
+
+    <div class="switch-row">
+      <span>부가세 10% 별도 계산</span>
+      <button type="button" id="vatToggle" class="chip on" aria-pressed="true">VAT 별도 ON</button>
+    </div>
+
+    <div class="section-label">비고</div>
+    <input id="note" placeholder="입금 계좌, 납기, 조건 등 (선택)" aria-label="비고">
+  </section>
+
+  <!-- ===================== 미리보기 + 저장 ===================== -->
+  <section class="card preview-card" aria-label="문서 미리보기">
+    <div class="toolbar no-print">
+      <h2 class="section-title">실시간 문서 미리보기</h2>
+      <span id="planBadge" class="badge">무료 모드 · 워터마크 표시</span>
+    </div>
+
+    <div class="doc-actions no-print">
+      <button type="button" id="printBtn" class="btn primary">PDF 인쇄 / 저장</button>
+      <button type="button" id="saveHtmlBtn" class="btn">HTML 파일 저장</button>
+    </div>
+
+    <div id="paper"></div>
+
+    <div class="pro-box no-print" id="proBox">
+      <div class="pro-head">
+        <div>
+          <div class="pro-title">Pro 잠금 해제 — 워터마크 제거</div>
+          <div class="pro-desc">1회 결제 <b id="proPriceLabel">9,900원</b> · 평생 이용 · 결제 후 받은 라이선스 코드를 입력하세요.</div>
+        </div>
+        <a id="proCheckoutLink" class="btn small primary" href="#proBox" target="_blank" rel="noopener">결제하고 코드 받기</a>
+      </div>
+      <div class="pro-row">
+        <input id="proCodeInput" placeholder="라이선스 코드 입력 (체험 코드: PRO2026)" autocomplete="off" autocapitalize="characters" aria-label="라이선스 코드">
+        <button type="button" id="proApplyBtn" class="btn">코드 적용</button>
+      </div>
+      <div id="proMsg" class="msg" role="status"></div>
+      <div class="msg">무료 버전은 문서 하단에 워터마크가 표시됩니다. Pro 코드를 적용하면 즉시 사라지고 이 브라우저에 저장됩니다.</div>
+    </div>
+  </section>
+
+  <!-- ===================== 안내 / FAQ (SEO 콘텐츠) ===================== -->
+  <section class="card info-card no-print" aria-labelledby="guideTitle">
+    <h2 id="guideTitle" class="section-title">무료 견적서·거래명세표 PDF, 60초면 끝</h2>
+    <ol class="steps">
+      <li><b>내 정보와 품목을 입력</b>하면 미리보기에 바로 반영되고, 공급가액·부가세·총 합계와 한글 금액이 자동 계산됩니다.</li>
+      <li><b>PDF 인쇄 / 저장</b>을 누른 뒤 인쇄 대상을 ‘PDF로 저장’으로 고르면 A4 견적서가 완성됩니다.</li>
+      <li><b>HTML 파일 저장</b>으로 문서를 파일로 받아 두고, 나중에 브라우저에서 열어 다시 인쇄할 수 있습니다.</li>
+    </ol>
+    <div class="faq">
+      <details>
+        <summary>정말 무료인가요?</summary>
+        <p>네. 회원가입도 설치도 필요 없고 모든 기능을 무료로 쓸 수 있습니다. 무료 버전은 문서 하단에 작은 워터마크가 붙으며, Pro 코드를 적용하면 제거됩니다.</p>
+      </details>
+      <details>
+        <summary>입력한 내용이 서버로 전송되나요?</summary>
+        <p>아니요. 모든 계산과 문서 생성은 브라우저 안에서만 이루어지고, 입력값은 내 브라우저(localStorage)에만 저장됩니다. 서버가 없어 운영 비용도 0원입니다.</p>
+      </details>
+      <details>
+        <summary>PDF로 저장할 때 여백이 이상해요.</summary>
+        <p>인쇄 창에서 용지 크기 <b>A4</b>, 여백 <b>없음</b>, 배경 그래픽 <b>켜기</b>로 설정하면 이 화면 그대로 저장됩니다. 브라우저의 머리글·바닥글 옵션은 끄는 것을 권합니다.</p>
+      </details>
+      <details>
+        <summary>견적서와 거래명세표는 어떻게 다른가요?</summary>
+        <p>견적서는 거래 전에 제시하는 금액 문서이고, 거래명세표는 실제 거래 내역을 확인해 주는 문서입니다. 위 탭에서 양식을 고르면 같은 입력값으로 한 번에 만들 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>세금계산서로 쓸 수 있나요?</summary>
+        <p>아니요. 이 도구는 일반 견적서·거래명세표 양식만 만들어 줍니다. 국세청 전자세금계산서는 별도의 발급 절차가 필요합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="ad-slot no-print" id="adBottom"><!-- AD_SLOT_BOTTOM --></div>
+
+</main>
+
+<footer class="site-footer no-print">
+  © 2026 60초 견적서 · 서버비 0원 정적 웹앱(GitHub Pages) · 모든 데이터는 내 브라우저에만 저장됩니다.
+</footer>
+
+<script>
+/* ============================================================
+   설정 (수익화 / 배포) — 여기만 바꾸면 됩니다.
+   - PRO_CHECKOUT_URL: Pro 결제 페이지 주소 (예: 결제 서비스의 체크아웃 링크)
+   - TRIAL_CODES: 체험 라이선스 코드. 실판매 전 실제 발급 코드 목록으로 교체하세요.
+   - SHOW_TRIAL_HINT: 체험 코드 안내 문구를 화면에 보여줄지 여부
+   ============================================================ */
+const PRO_CHECKOUT_URL = ''; // 예: 'https://your-checkout.example/quick-invoice-pro'
+const PRO_PRICE_LABEL = '9,900원';
+const TRIAL_CODES = ['PRO2026'];
+const SHOW_TRIAL_HINT = true;
+
+const LS_DOC = 'qi:v1:doc';
+const LS_ITEMS = 'qi:v1:items';
+const LS_PRO = 'qi:v1:pro';
+
+function todayISO() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+const defaultDoc = {
+  type: 'quote',
+  myBiz: '스튜디오 0원',
+  myTel: '010-1234-5678',
+  myBizNo: '',
+  clientName: '중계디자인',
+  docDate: todayISO(),
+  dueDate: '',
+  vat: true,
+  note: ''
+};
+const defaultItems = [
+  { name: '웹사이트 디자인 시안', qty: 1, price: 350000 },
+  { name: '모바일 반응형 퍼블리싱', qty: 1, price: 250000 }
+];
+
+const el = id => document.getElementById(id);
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function saveJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+
+const loadedDoc = loadJSON(LS_DOC, null);
+let doc = Object.assign({}, defaultDoc, loadedDoc && typeof loadedDoc === 'object' ? loadedDoc : {});
+if (!doc.docDate) doc.docDate = todayISO();
+let items = loadJSON(LS_ITEMS, null);
+if (!Array.isArray(items) || !items.length) items = defaultItems.map(it => Object.assign({}, it));
+items = items.map(it => ({
+  name: String(it && it.name != null ? it.name : ''),
+  qty: Math.max(0, Number(it && it.qty) || 0),
+  price: Math.max(0, Number(it && it.price) || 0)
+}));
+let isPro = false;
+try { isPro = localStorage.getItem(LS_PRO) === '1'; } catch (e) {}
+
+function saveDoc() { saveJSON(LS_DOC, doc); }
+function saveItems() { saveJSON(LS_ITEMS, items); }
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function fmt(n) {
+  const v = Math.round(Number(n) || 0);
+  return v.toLocaleString('ko-KR');
+}
+function fmtDate(iso) {
+  if (!iso) return '-';
+  const parts = String(iso).split('-').map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return iso;
+  return `${parts[0]}년 ${parts[1]}월 ${parts[2]}일`;
+}
+function safeName(s) {
+  return String(s || '문서').replace(/[\\/:*?"<>|\r\n]+/g, '_').trim().slice(0, 40) || '문서';
+}
+
+/* 숫자를 한글 금액 표기로: 1234567 -> '일백이십삼만사천오백육십칠' */
+function koreanAmount(num) {
+  let n = Math.round(Math.abs(Number(num) || 0));
+  if (n === 0) return '영';
+  const digits = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  const small = ['', '십', '백', '천'];
+  const big = ['', '만', '억', '조', '경'];
+  const str = String(n);
+  let result = '';
+  let groupIdx = 0;
+  for (let end = str.length; end > 0 && groupIdx < big.length; end -= 4, groupIdx++) {
+    const group = str.slice(Math.max(0, end - 4), end);
+    let part = '';
+    for (let i = 0; i < group.length; i++) {
+      const d = Number(group[i]);
+      if (!d) continue;
+      const unitIdx = group.length - 1 - i;
+      part += digits[d] + small[unitIdx];
+    }
+    if (part) result = part + big[groupIdx] + result;
+  }
+  return (Number(num) < 0 ? '마이너스 ' : '') + result;
+}
+
+/* ---------------- 품목 입력 행 ---------------- */
+function makeInput(type, value, placeholder, ariaLabel) {
+  const input = document.createElement('input');
+  input.type = type;
+  input.value = value;
+  input.placeholder = placeholder;
+  input.setAttribute('aria-label', ariaLabel);
+  return input;
+}
+
+function renderItems() {
+  const list = el('itemsList');
+  list.innerHTML = '';
+  items.forEach((it, idx) => {
+    const row = document.createElement('div');
+    row.className = 'item-row';
+
+    const name = makeInput('text', it.name, '품목명', '품목명');
+    const qty = makeInput('number', it.qty, '수량', '수량');
+    qty.min = '1'; qty.step = '1'; qty.inputMode = 'numeric';
+    const price = makeInput('number', it.price, '단가', '단가');
+    price.min = '0'; price.step = '1000'; price.inputMode = 'numeric';
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'btn danger';
+    del.textContent = '삭제';
+    del.setAttribute('aria-label', `${idx + 1}번째 품목 삭제`);
+    if (items.length <= 1) {
+      del.disabled = true;
+      del.title = '품목은 최소 1개가 필요합니다';
+    }
+
+    name.addEventListener('input', e => {
+      items[idx].name = e.target.value;
+      saveItems();
+      renderPreview();
+    });
+    qty.addEventListener('input', e => {
+      items[idx].qty = Math.max(0, Math.floor(Number(e.target.value) || 0));
+      saveItems();
+      renderPreview();
+    });
+    qty.addEventListener('blur', e => {
+      if (!items[idx].qty || items[idx].qty < 1) {
+        items[idx].qty = 1;
+        e.target.value = 1;
+        saveItems();
+        renderPreview();
+      }
+    });
+    price.addEventListener('input', e => {
+      items[idx].price = Math.max(0, Math.floor(Number(e.target.value) || 0));
+      saveItems();
+      renderPreview();
+    });
+    del.addEventListener('click', () => {
+      if (items.length <= 1) return;
+      items.splice(idx, 1);
+      saveItems();
+      renderItems();
+      renderPreview();
+    });
+
+    row.append(name, qty, price, del);
+    list.appendChild(row);
+  });
+}
+
+/* ---------------- 미리보기 문서 렌더 ---------------- */
+function renderPreview() {
+  const isQuote = doc.type === 'quote';
+  const titleText = isQuote ? '견적서' : '거래명세표';
+  const supply = items.reduce((s, it) => s + Math.round(Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+  const vat = doc.vat ? Math.round(supply * 0.1) : 0;
+  const total = supply + vat;
+
+  const rowsHtml = items.map(it => {
+    const amt = Math.round(Number(it.qty) || 0) * (Number(it.price) || 0);
+    return `<tr>
+      <td>${esc(it.name || '품목')}</td>
+      <td class="num">${fmt(it.qty)}</td>
+      <td class="num">${fmt(it.price)}</td>
+      <td class="num">${fmt(amt)}원</td>
+    </tr>`;
+  }).join('');
+
+  const dueHtml = isQuote && doc.dueDate
+    ? `<div class="party-line">견적 유효일: ${esc(fmtDate(doc.dueDate))}</div>` : '';
+  const telHtml = doc.myTel
+    ? `<div class="party-line">연락처: ${esc(doc.myTel)}</div>` : '';
+  const bizNoHtml = doc.myBizNo
+    ? `<div class="party-line">사업자등록번호: ${esc(doc.myBizNo)}</div>` : '';
+  const noteHtml = doc.note
+    ? `<div class="doc-note"><b>비고</b>　${esc(doc.note)}</div>` : '';
+  const watermarkHtml = isPro ? ''
+    : `<div class="doc-watermark"><span class="wm-strong">60초 견적서</span> · 무료 버전으로 제작됨 · 워터마크 제거는 Pro 업그레이드</div>`;
+
+  el('paper').innerHTML = `
+    <div class="doc-title">${titleText}</div>
+    <div class="doc-date">${esc(fmtDate(doc.docDate))}</div>
+    <div class="doc-parties">
+      <div class="party">
+        <div class="party-label">공급받는자</div>
+        <div class="party-name">${esc(doc.clientName || '-')} <span class="honor">귀하</span></div>
+        ${dueHtml}
+      </div>
+      <div class="party right">
+        <div class="party-label">공급자</div>
+        <div class="party-name">${esc(doc.myBiz || '-')}</div>
+        ${telHtml}
+        ${bizNoHtml}
+      </div>
+    </div>
+    <div class="doc-total">
+      <div class="doc-total-label">합계금액 <span class="muted">${doc.vat ? '(부가세 포함)' : '(부가세 없음)'}</span></div>
+      <div class="doc-total-amount">${fmt(total)}원</div>
+    </div>
+    <div class="doc-words">일금 ${esc(koreanAmount(total))}원정 (₩${fmt(total)})</div>
+    <table class="doc-table">
+      <thead>
+        <tr><th>품목</th><th class="num">수량</th><th class="num">단가</th><th class="num">금액</th></tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+      <tfoot>
+        <tr><td colspan="3" class="num">공급가액</td><td class="num">${fmt(supply)}원</td></tr>
+        ${doc.vat ? `<tr><td colspan="3" class="num">부가세 (10%)</td><td class="num">${fmt(vat)}원</td></tr>` : ''}
+        <tr class="grand"><td colspan="3" class="num">총 합계</td><td class="num">${fmt(total)}원</td></tr>
+      </tfoot>
+    </table>
+    ${noteHtml}
+    ${watermarkHtml}
+  `;
+
+  el('planBadge').textContent = isPro ? 'Pro 모드 · 워터마크 제거됨' : '무료 모드 · 워터마크 표시';
+  el('planBadge').className = isPro ? 'badge pro' : 'badge';
+}
+
+/* ---------------- 입력값 → 상태 동기화 ---------------- */
+function syncControls() {
+  const quoteTab = el('tabQuote');
+  const statementTab = el('tabStatement');
+  const isQuote = doc.type === 'quote';
+  quoteTab.className = isQuote ? 'active' : '';
+  statementTab.className = isQuote ? '' : 'active';
+  quoteTab.setAttribute('aria-selected', isQuote ? 'true' : 'false');
+  statementTab.setAttribute('aria-selected', isQuote ? 'false' : 'true');
+
+  el('myBiz').value = doc.myBiz;
+  el('myTel').value = doc.myTel;
+  el('myBizNo').value = doc.myBizNo;
+  el('clientName').value = doc.clientName;
+  el('docDate').value = doc.docDate;
+  el('dueDate').value = doc.dueDate;
+  el('note').value = doc.note;
+  el('vatToggle').className = doc.vat ? 'chip on' : 'chip';
+  el('vatToggle').textContent = doc.vat ? 'VAT 별도 ON' : 'VAT 별도 OFF';
+  el('vatToggle').setAttribute('aria-pressed', doc.vat ? 'true' : 'false');
+}
+
+/* ---------------- 이벤트 연결 ---------------- */
+el('tabQuote').addEventListener('click', () => { doc.type = 'quote'; saveDoc(); syncControls(); renderPreview(); });
+el('tabStatement').addEventListener('click', () => { doc.type = 'statement'; saveDoc(); syncControls(); renderPreview(); });
+el('myBiz').addEventListener('input', e => { doc.myBiz = e.target.value; saveDoc(); renderPreview(); });
+el('myTel').addEventListener('input', e => { doc.myTel = e.target.value; saveDoc(); renderPreview(); });
+el('myBizNo').addEventListener('input', e => { doc.myBizNo = e.target.value; saveDoc(); renderPreview(); });
+el('clientName').addEventListener('input', e => { doc.clientName = e.target.value; saveDoc(); renderPreview(); });
+el('docDate').addEventListener('input', e => { doc.docDate = e.target.value; saveDoc(); renderPreview(); });
+el('dueDate').addEventListener('input', e => { doc.dueDate = e.target.value; saveDoc(); renderPreview(); });
+el('note').addEventListener('input', e => { doc.note = e.target.value; saveDoc(); renderPreview(); });
+el('vatToggle').addEventListener('click', () => { doc.vat = !doc.vat; saveDoc(); syncControls(); renderPreview(); });
+el('addItemBtn').addEventListener('click', () => {
+  items.push({ name: '새 품목', qty: 1, price: 50000 });
+  saveItems();
+  renderItems();
+  renderPreview();
+  const rows = el('itemsList').querySelectorAll('.item-row');
+  const last = rows[rows.length - 1];
+  if (last) {
+    const firstInput = last.querySelector('input');
+    if (firstInput) { firstInput.focus(); firstInput.select(); }
+  }
+});
+
+/* ---------------- PDF 인쇄 / 저장 ---------------- */
+el('printBtn').addEventListener('click', () => { window.print(); });
+
+/* ---------------- HTML 파일 저장 ---------------- */
+el('saveHtmlBtn').addEventListener('click', () => {
+  const titleText = doc.type === 'quote' ? '견적서' : '거래명세표';
+  const paperHtml = el('paper').innerHTML;
+  const css = document.getElementById('paperCss').textContent;
+  const html = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titleText)} - ${esc(doc.clientName || '문서')} (${esc(doc.docDate || '')})</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>${css}</style>
+<style>
+  body { margin: 0; background: #E9EBEE; padding: 24px 12px; font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Noto Sans KR", sans-serif; }
+  .print-bar { max-width: 210mm; margin: 0 auto 12px; display: flex; justify-content: flex-end; }
+  .print-bar button { appearance: none; border: 0; border-radius: 10px; background: #111214; color: #FFFFFF; font: 600 14px/1 inherit; padding: 12px 16px; cursor: pointer; }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    body { background: #FFFFFF; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-bar { display: none; }
+    #paper { width: auto; max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; font-size: 11pt; }
+    #paper .doc-table tr, #paper .doc-note, #paper .doc-watermark { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="print-bar"><button type="button" onclick="window.print()">PDF 인쇄 / 저장</button></div>
+<div id="paper">${paperHtml}</div>
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${titleText}_${safeName(doc.clientName)}_${doc.docDate || todayISO()}.html`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+});
+
+/* ---------------- Pro 코드 ---------------- */
+function setProMessage(text, kind) {
+  const msg = el('proMsg');
+  msg.textContent = text;
+  msg.className = kind ? `msg ${kind}` : 'msg';
+}
+
+function applyProCode() {
+  const input = el('proCodeInput');
+  const raw = input.value.trim();
+  const code = raw.toUpperCase();
+  if (!raw) {
+    setProMessage('라이선스 코드를 입력하세요.', 'err');
+    return;
+  }
+  if (TRIAL_CODES.indexOf(code) !== -1) {
+    isPro = true;
+    try { localStorage.setItem(LS_PRO, '1'); } catch (e) {}
+    input.value = '';
+    setProMessage('Pro 모드가 활성화되었습니다. 하단 워터마크가 제거됩니다.', 'ok');
+  } else if (code === 'RESET') {
+    isPro = false;
+    try { localStorage.setItem(LS_PRO, '0'); } catch (e) {}
+    input.value = '';
+    setProMessage('무료 모드로 되돌렸습니다.', '');
+  } else {
+    setProMessage('유효하지 않은 코드입니다.' + (SHOW_TRIAL_HINT ? ' 체험 코드: PRO2026' : ''), 'err');
+    return;
+  }
+  renderPreview();
+}
+
+el('proApplyBtn').addEventListener('click', applyProCode);
+el('proCodeInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); applyProCode(); }
+});
+
+/* ---------------- Pro 결제 링크 ---------------- */
+function syncProCheckout() {
+  const link = el('proCheckoutLink');
+  if (PRO_CHECKOUT_URL) {
+    link.href = PRO_CHECKOUT_URL;
+    link.target = '_blank';
+    link.rel = 'noopener';
+  } else {
+    link.removeAttribute('target');
+    link.href = '#proBox';
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      setProMessage(`결제 링크가 아직 연결되지 않았습니다. (PRO_CHECKOUT_URL 상수에 결제 페이지 주소를 넣으세요.)` + (SHOW_TRIAL_HINT ? ' 체험 코드 PRO2026을 입력해 보세요.' : ''), '');
+      el('proCodeInput').focus();
+    });
+  }
+}
+
+/* ---------------- 시작 ---------------- */
+el('proPriceLabel').textContent = PRO_PRICE_LABEL;
+syncProCheckout();
+syncControls();
+renderItems();
+renderPreview();
+</script>
+</body>
+</html>
