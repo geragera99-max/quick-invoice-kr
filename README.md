@@ -64,7 +64,7 @@
 
 ```js
 const PRO_CHECKOUT_URL = '';          // ← 결제 페이지 URL을 넣으세요
-const PRO_PRICE_LABEL = '9,900원';    // 화면에 표시되는 가격
+const PRO_PRICE_LABEL = '3,000원';    // 화면에 표시되는 가격
 const TRIAL_CODES = ['PRO2026'];      // 라이선스 코드 목록 (체험용)
 const SHOW_TRIAL_HINT = true;         // 체험 코드 안내 문구 표시 여부
 ```
