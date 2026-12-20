@@ -92,11 +92,16 @@ const SHOW_TRIAL_HINT = true;         // 체험 코드 안내 문구 표시 여�
 
 ```bash
 # 로컬 확인: index.html을 브라우저로 열면 끝 (서버 불필요)
-# 배포: 수정 후 커밋·푸시하면 GitHub Pages가 자동 반영
+
+# 배포: 이 저장소의 GitHub Pages는 `gh-pages` 브랜치를 게시 소스로 사용합니다.
 git add index.html README.md
 git commit -m "update"
 git push origin main
+git push origin main:gh-pages   # 실제 웹사이트(gh-pages 브랜치)에 반영 → 1~2분 뒤 자동 배포
 ```
+
+- `main`: 작업 원본 / `gh-pages`: 실제로 배포되는 브랜치 (내용 동일)
+- 저장소 **Settings → Pages**에서 게시 소스를 `main` 브랜치로 바꿀 수도 있습니다. 그 경우 `git push origin main`만으로 배포됩니다.
 
 인쇄 팁: 브라우저 인쇄 창에서 용지 **A4**, 여백 **없음**, 배경 그래픽 **켜기**로 저장하면
 화면 그대로의 PDF가 만들어집니다.
